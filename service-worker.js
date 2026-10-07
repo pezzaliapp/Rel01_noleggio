@@ -1,23 +1,28 @@
-/* service-worker.js — Release 02 · Aprile 2026 */
-const CACHE_NAME = "rel02_noleggio_v2026_04_07";
+/* service-worker.js — Release 03 · Ottobre 2026 */
+const CACHE_NAME = "rel03_noleggio_v2026_10_07";
 const ASSETS = [
   "./",
   "./index.html",
   "./style.css",
   "./app.js",
   "./manifest.json",
-  "./libs/jspdf.umd.min.js",
   "./icons/icons_crm-192x192.png",
   "./icons/icons_crm-512x512.png",
   "./data/Domanda_NOLEGGIO.pdf",
   "./data/Modulo_firma_digitale.pdf",
   "./data/Privacy_-_Attestazione_avvenuta_consegna.pdf",
-  "./data/Scheda_prodotto_NOLEGGIO.pdf"
+  "./data/Scheda_prodotto_NOLEGGIO.pdf",
+  "./data/Estratto_Lettera_di_Assicurazione.pdf",
+  "./data/Kit_di_benvenuto_Locazione_Operativa.pdf",
+  "./data/Fascicolo_antiriciclaggio_oltre_50K.pdf"
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+    // cache: "reload" evita di prendere dalla cache HTTP del browser versioni vecchie dei PDF
+    caches.open(CACHE_NAME).then((cache) =>
+      cache.addAll(ASSETS.map((u) => new Request(u, { cache: "reload" })))
+    )
   );
   self.skipWaiting();
 });

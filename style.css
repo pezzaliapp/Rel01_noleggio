@@ -194,6 +194,12 @@ footer {
   background-color: #dce9fb;
 }
 
+.pdf-subtitle {
+  margin: 14px 0 8px 0;
+  font-size: 0.9em;
+  color: #004aad;
+}
+
 /* Dark mode styling */
 body.dark-mode {
   background-color: #1e1e1e;
@@ -244,4 +250,8 @@ body.dark-mode .pdf-btn {
 
 body.dark-mode .pdf-btn:hover {
   background-color: rgba(255,255,255,.15);
+}
+
+body.dark-mode .pdf-subtitle {
+  color: #6cb4ff;
 }

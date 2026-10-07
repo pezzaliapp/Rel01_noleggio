@@ -46,6 +46,31 @@ L’app è pensata per l’uso professionale (commerciali, rivenditori, consulen
 
 ---
 
+## 📅 Listini coefficienti a validità temporale
+
+L’app contiene più listini BCC, ciascuno con la propria **data di decorrenza** (`validFrom`, in `app.js` → `TARIFF_SETS`).  
+All’apertura e a ogni calcolo viene scelto **automaticamente** il listino in vigore alla data odierna (fuso orario Europe/Rome), anche offline:
+
+| Periodo | Listino applicato |
+|---|---|
+| fino al **14/10/2026** incluso | Coefficienti **Aprile 2026** |
+| dal **15/10/2026** | Coefficienti **Ottobre 2026** (file BCC `COEFFICIENTI_NOLEGGIO_OPERATIVO_10_2026.xlsx`) |
+
+Prima del cambio l’app mostra l’avviso dei nuovi coefficienti in arrivo.  
+Il listino usato è riportato anche nel preventivo TXT, insieme alla data della simulazione.
+
+**Anteprima di una data:** aggiungere `?data=AAAA-MM-GG` all’URL (es. `index.html?data=2026-10-15`).
+
+**Nuovo listino in futuro:** aggiungere un oggetto in fondo a `TARIFF_SETS` con `validFrom`, coefficienti mensili, trimestrali e spese di contratto.
+
+---
+
+## 📄 Documenti BCC (Kit Noleggio Operativo 10.10.2026)
+
+Domanda di noleggio, Modulo firma digitale, Privacy – attestazione consegna, Scheda prodotto, Estratto lettera di assicurazione, Kit di benvenuto (da lasciare al cliente) e, per richieste oltre 50.000 €, Fascicolo antiriciclaggio.
+
+---
+
 ## 🧾 Output TXT
 
 Il file TXT generato include:
@@ -78,8 +103,7 @@ Il file TXT generato include:
 ├── app.js
 ├── service-worker.js
 ├── manifest.json
-├── libs/
-│   └── jspdf.umd.min.js
+├── data/        (PDF Kit Noleggio Operativo BCC)
 └── icons/
 ├── icons_crm-192x192.png
 └── icons_crm-512x512.png
@@ -102,7 +126,7 @@ pensato per supportare il lavoro commerciale quotidiano.
 
 ## 📦 Versione
 
-**Release 01 · Gennaio 2026**
+**Release 03 · Ottobre 2026** — listini a decorrenza automatica (Aprile 2026 → Ottobre 2026 dal 15/10/2026) e nuovo Kit documenti BCC
 
 ---
 
