@@ -1,5 +1,5 @@
 /* service-worker.js — Release 03 · Ottobre 2026 */
-const CACHE_NAME = "rel03_noleggio_v2026_10_07";
+const CACHE_NAME = "rel03_noleggio_v2026_12_30";
 const ASSETS = [
   "./",
   "./index.html",
